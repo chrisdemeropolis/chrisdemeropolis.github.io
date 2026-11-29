@@ -1188,14 +1188,3 @@ fieldset:disabled .btn {
     padding-left: 1.5rem !important;
   }
 }
-@font-face {
-  font-family: lg;
-  src:
-    url("../assets/fonts/lg.955a4bcf.woff2") format("woff2"),
-    url("../assets/fonts/lg.dc565ab5.ttf") format("truetype"),
-    url("../assets/fonts/lg.c950f0b5.woff") format("woff"),
-    url("../assets/images/lg.a5ca0178.svg") format("svg");
-  font-weight: 400;
-  font-style: normal;
-  font-display: block;
-}
