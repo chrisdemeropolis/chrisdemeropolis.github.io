@@ -220,7 +220,22 @@
             <div class="animate-entry handouts-title"><h2 class="text-center contact-title mobile-res">Contact</h2><address class="contact-address"><div class="rich-text" style="white-space:pre-wrap"><p></p></div></address></div>
             <div class="animate-entry row g-5 pb-5 d-flex flex-row justify-content-center">
               <div class="col-lg-6 col-sm-12">
-                <script async data-uid="97800ec15c" src="https://by-chris-demeropolis.kit.com/97800ec15c/index.js"></script>
+                <form action="https://api.web3forms.com/submit" method="POST" class="d-grid gap-3">
+                  <input type="hidden" name="access_key" value="a3dc7a0d-f0fa-4969-82a5-a2651433a365">
+                  <div>
+                    <label class="form-label" for="contact-name">Name</label>
+                    <input class="contact-field" type="text" id="contact-name" name="name" autocomplete="name" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="contact-email">Email</label>
+                    <input class="contact-field" type="email" id="contact-email" name="email" autocomplete="email" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="contact-message">Message</label>
+                    <textarea class="contact-field" id="contact-message" name="message" rows="5" required></textarea>
+                  </div>
+                  <button class="btn btn-primary contact-submit" type="submit">Submit</button>
+                </form>
               </div>
             </div>
           </div>
