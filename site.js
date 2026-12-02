@@ -1,14 +1,21 @@
 const menu = document.querySelector("#mobile-menu");
 const menuButton = document.querySelector('[aria-controls="mobile-menu"]');
+const booksDropdowns = document.querySelectorAll(".books-dropdown");
 
 function setMenu(open) {
   menu.hidden = !open;
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  if (!open) {
+    menu.querySelector(".books-dropdown").open = false;
+  }
 }
 
 menuButton.addEventListener("click", () => setMenu(menu.hidden));
 document.addEventListener("click", (event) => {
+  for (const dropdown of booksDropdowns) {
+    if (!dropdown.contains(event.target)) dropdown.open = false;
+  }
   if (
     !menu.hidden &&
     (event.target.closest("a") || !event.target.closest(".mobile-navigation"))
@@ -17,7 +24,12 @@ document.addEventListener("click", (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !menu.hidden) {
+  if (event.key !== "Escape") return;
+  const dropdown = [...booksDropdowns].find((item) => item.open);
+  if (dropdown) {
+    dropdown.open = false;
+    dropdown.querySelector("summary").focus();
+  } else if (!menu.hidden) {
     setMenu(false);
     menuButton.focus();
   }
